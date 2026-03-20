@@ -1,98 +1,127 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Text } from '@react-navigation/elements';
+import { StatusBar } from 'expo-status-bar';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+const App = () =>{
+  return(
+    
+  <View style={style.container}>
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={style.cityCon}>
+      <Text style={style.city}>서울 중구</Text>
+    </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+<ScrollView horizontal contentContainerStyle={style.weatherCon}>
+  
+
+
+    <View style={style.weatherInner}>
+      <View style={style.day}>
+        <Text style={style.regDate}>10월 13일, 일, 13:18</Text>
+        <Text style={style.desc}>맑음</Text>
+      </View>
+    
+      <View style={style.tempCon}>
+        <Text style={style.temp}>24</Text>
+      </View>
+    </View>
+    
+    <View style={style.weatherCon}>
+      <View style={style.day}>
+        <Text style={style.regDate}>10월 13일, 일, 13:18</Text>
+        <Text style={style.desc}>맑음</Text>
+      </View>
+    
+      <View style={style.tempCon}>
+        <Text style={style.temp}>24</Text>
+      </View>
+    </View>
+    
+    <View style={style.weatherCon}>
+      <View style={style.day}>
+        <Text style={style.regDate}>10월 13일, 일, 13:18</Text>
+        <Text style={style.desc}>맑음</Text>
+      </View>
+    
+      <View style={style.tempCon}>
+        <Text style={style.temp}>24</Text>
+      </View>
+    </View>
+    
+    <View style={style.weatherCon}>
+      <View style={style.day}>
+        <Text style={style.regDate}>10월 13일, 일, 13:18</Text>
+        <Text style={style.desc}>맑음</Text>
+      </View>
+    
+      <View style={style.tempCon}>
+        <Text style={style.temp}>24</Text>
+      </View>
+    </View>
+
+</ScrollView>
+
+    <StatusBar style='auto'></StatusBar>
+  </View>
+  
+  )
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+const style = StyleSheet.create({
+  container:{
+    flex:1,
+    backgroundColor: "#ffe01a"
+  },
+  cityCon: {
+    flex:1,
+  },
+  city: {
+    flex:1,
+    marginTop: 50,
+    paddingTop: 20,
+    fontSize: 40,
+    textAlign: 'center',
+    fontWeight: "bold"
+  },
+  weatherInner:{
+    flex:3,
+  },
+  weatherCon: {
+    backgroundColor: "blue"
+  },
+  day: {
+    flex:0.3,
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center'
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  regDate: {
+    paddingTop:10,
+    paddingLeft: 20,
+    paddingRight: 20,
+    paddingBottom: 15,
+    backgroundColor: "black",
+    color: "white",
+    fontWeight: "bold",
+    borderRadius: 20,
+    overflow: "hidden"
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  desc: {
+    flex:1.5,
+    marginTop: 20,
+    fontSize:25,
+    fontWeight: "bold"
   },
+  tempCon: {
+    flex:0.3,
+    alignItems:'center',
+    justifyContent:'center',
+  },
+  temp: {
+    fontSize: 120,
+  }
 });
+
+export default App;
+
